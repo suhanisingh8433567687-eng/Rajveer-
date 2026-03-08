@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standalone Webpage</title>
+    <!-- Internal CSS: No external links or imports -->
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --text-color: #333;
+            --accent-color: #007bff;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hello World</h1>
+        <p>This is a fully self-contained HTML file.</p>
+        <button id="actionBtn">Click Me</button>
+        <p id="message"></p>
+    </div>
+
+    <!-- Inline JavaScript: No modules, no imports, no require() -->
+    <script>
+        // Pure vanilla JS - runs immediately in any modern browser
+        document.getElementById('actionBtn').addEventListener('click', function() {
+            const msgElement = document.getElementById('message');
+            msgElement.textContent = "Script executed successfully at " + new Date().toLocaleTimeString();
+            msgElement.style.color = "green";
+            console.log("Button clicked!");
+        });
+    </script>
+</body>
+</html>
